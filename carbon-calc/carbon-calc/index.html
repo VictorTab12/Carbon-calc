@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="CarbonCalc - Calculadora profissional de emissões de CO₂. Calcule sua pegada de carbono com precisão." />
+  <meta name="theme-color" content="#00ff88" />
+  <title>CarbonCalc - Calculadora de CO₂</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="stars"></div>
+  
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-icon" aria-label="Logo CarbonCalc">🌍</div>
+          <div>
+            <h1>CarbonCalc</h1>
+            <p class="header-subtitle">Calculadora Inteligente de Emissões</p>
+          </div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema" title="Alternar tema (claro/escuro)">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <div class="main-wrapper">
+      <!-- Form Section -->
+      <section class="form-section">
+        <form id="calculator-form" class="glass-card form-card" novalidate>
+          <div class="form-header">
+            <h2>Calcule Suas Emissões</h2>
+            <p class="form-subtitle">Descubra o impacto ambiental de sua jornada em tempo real</p>
+          </div>
+
+          <!-- Campos de Origem e Destino -->
+          <fieldset class="form-fieldset">
+            <legend class="sr-only">Localização da Viagem</legend>
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="origin">
+                  <span class="input-icon">📍</span>
+                  <span>Origem</span>
+                  <span class="required" aria-label="Obrigatório">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    id="origin" 
+                    name="origin" 
+                    list="cities" 
+                    placeholder="Ex: São Paulo" 
+                    required
+                    aria-describedby="origin-hint"
+                    autocomplete="off"
+                  />
+                  <div class="input-validation" id="origin-validation"></div>
+                </div>
+                <small id="origin-hint" class="input-hint">Digite uma cidade brasileira</small>
+              </div>
+
+              <div class="input-group">
+                <label for="destination">
+                  <span class="input-icon">🎯</span>
+                  <span>Destino</span>
+                  <span class="required" aria-label="Obrigatório">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    id="destination" 
+                    name="destination" 
+                    list="cities" 
+                    placeholder="Ex: Rio de Janeiro" 
+                    required
+                    aria-describedby="destination-hint"
+                    autocomplete="off"
+                  />
+                  <div class="input-validation" id="destination-validation"></div>
+                </div>
+                <small id="destination-hint" class="input-hint">Digite uma cidade brasileira</small>
+              </div>
+              <datalist id="cities"></datalist>
+            </div>
+          </fieldset>
+
+          <!-- Distância -->
+          <fieldset class="form-fieldset">
+            <legend class="sr-only">Distância</legend>
+            <div class="distance-section">
+              <div class="input-group">
+                <label for="distance">
+                  <span class="input-icon">📏</span>
+                  <span>Distância</span>
+                  <span class="required" aria-label="Obrigatório">*</span>
+                  <span id="distance-status" class="distance-status" aria-live="polite"></span>
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    id="distance" 
+                    name="distance" 
+                    type="number" 
+                    min="1" 
+                    max="10000"
+                    step="1" 
+                    readonly 
+                    placeholder="Auto-preenchida" 
+                    aria-describedby="distance-hint"
+                  />
+                  <span class="input-unit">km</span>
+                  <div class="input-validation" id="distance-validation"></div>
+                </div>
+                <small id="distance-hint" class="input-hint">Preenchida automaticamente via API de roteamento</small>
+              </div>
+              <label class="checkbox-label">
+                <input id="manual-distance" type="checkbox" aria-describedby="manual-hint"/>
+                <span>Inserir distância manualmente</span>
+              </label>
+              <small id="manual-hint" class="input-hint">Desmarque o modo automático se necessário</small>
+            </div>
+          </fieldset>
+
+          <!-- Modo de Transporte -->
+          <fieldset class="form-fieldset">
+            <legend class="section-label">
+              <span class="icon">🚗</span>
+              <span>Modo de Transporte</span>
+            </legend>
+            <div class="modes-grid" id="modes-grid" role="group">
+              <label class="mode-card" role="radio" aria-checked="true">
+                <input type="radio" name="mode" value="bicycle" checked aria-label="Bicicleta"/>
+                <div class="mode-content">
+                  <span class="mode-emoji">🚲</span>
+                  <span class="mode-name">Bicicleta</span>
+                  <span class="mode-emission">0 kg/km</span>
+                  <span class="mode-badge">Sustentável</span>
+                </div>
+              </label>
+              <label class="mode-card" role="radio">
+                <input type="radio" name="mode" value="car" aria-label="Carro"/>
+                <div class="mode-content">
+                  <span class="mode-emoji">🚗</span>
+                  <span class="mode-name">Carro</span>
+                  <span class="mode-emission">0.12 kg/km</span>
+                  <span class="mode-badge">Moderado</span>
+                </div>
+              </label>
+              <label class="mode-card" role="radio">
+                <input type="radio" name="mode" value="bus" aria-label="Ônibus"/>
+                <div class="mode-content">
+                  <span class="mode-emoji">🚌</span>
+                  <span class="mode-name">Ônibus</span>
+                  <span class="mode-emission">0.089 kg/km</span>
+                  <span class="mode-badge">Eficiente</span>
+                </div>
+              </label>
+              <label class="mode-card" role="radio">
+                <input type="radio" name="mode" value="truck" aria-label="Caminhão"/>
+                <div class="mode-content">
+                  <span class="mode-emoji">🚚</span>
+                  <span class="mode-name">Caminhão</span>
+                  <span class="mode-emission">0.96 kg/km</span>
+                  <span class="mode-badge">Alto impacto</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Submit Button -->
+          <button type="submit" id="calculate" class="submit-btn" aria-label="Calcular emissões de CO2">
+            <span class="btn-icon">⚡</span>
+            <span class="btn-text">Calcular Agora</span>
+          </button>
+        </form>
+
+        <!-- Lista de cidades suportadas (colapsável) -->
+        <details class="supported-cities" aria-hidden="false">
+          <summary id="supported-cities-summary">Ver cidades suportadas</summary>
+          <div id="supported-cities-list" class="supported-cities-list" aria-live="polite"></div>
+        </details>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-wrapper hidden" id="results-wrapper" aria-live="polite" aria-atomic="true">
+        <!-- Resultado Principal -->
+        <div id="results" class="hidden results-section">
+          <div class="glass-card result-card">
+            <div class="result-header">
+              <h2>🎯 Seu Resultado</h2>
+              <div class="result-divider"></div>
+            </div>
+            <div id="result-cards" class="result-content"></div>
+          </div>
+        </div>
+
+        <!-- Comparação -->
+        <div id="comparison" class="hidden comparison-section">
+          <div class="glass-card">
+            <div class="result-header">
+              <h2>📊 Comparação de Modos</h2>
+              <div class="result-divider"></div>
+              <p class="result-subtitle">Veja como sua escolha se compara aos outros transportes</p>
+            </div>
+            <div id="comparison-grid" class="comparison-grid"></div>
+          </div>
+        </div>
+
+        <!-- Créditos de Carbono -->
+        <div id="carbon-credits" class="hidden credits-section">
+          <div class="glass-card">
+            <div class="result-header">
+              <h2>🌍 Créditos de Carbono</h2>
+              <div class="result-divider"></div>
+              <p class="result-subtitle">Impacto em créditos de carbono e estimativa financeira</p>
+            </div>
+            <div id="credits" class="credits-content"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sobre CarbonCalc</h3>
+          <p>Ferramenta profissional para cálculo de emissões de CO₂, desenvolvida com foco em sustentabilidade e precisão.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Tecnologia</h3>
+          <p>API OSRM • Roteamento em Tempo Real • Design Responsivo</p>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-credits">© 2025 CarbonCalc • Bootcamp GitHub Copilot • Desenvolvido com <span aria-label="amor">💚</span> Carlos Almeida</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/routes-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
